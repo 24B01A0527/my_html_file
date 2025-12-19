@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 380px;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 12px;
+            display: block;
+        }
+
+        .input-box {
+            position: relative;
+            margin-top: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 40px 10px 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:disabled {
+            background-color: #eee;
+        }
+
+        .eye {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #555;
+        }
+
+        .info-msg {
+            font-size: 13px;
+            color: #555;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-msg {
+            font-size: 13px;
+            color: red;
+            margin-top: 6px;
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .generate-btn {
+            background: #007bff;
+            color: white;
+        }
+
+        .submit-btn {
+            background: #28a745;
+            color: white;
+            display: none;
+        }
+
+        .success {
+            margin-top: 15px;
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registration</h2>
+
+    <label>Username</label>
+    <div class="input-box">
+        <input type="text" id="username" placeholder="Enter username">
+    </div>
+
+    <label>Password</label>
+    <div class="input-box">
+        <input type="password" id="password" disabled>
+        <i class="fa-solid fa-eye eye" onclick="togglePassword('password', this)"></i>
+    </div>
+
+    <div class="info-msg" id="editMsg">
+        If you want, you can create a new password.
+    </div>
+
+    <label id="confirmLabel" style="display:none;">Confirm Password</label>
+    <div class="input-box" id="confirmBox" style="display:none;">
+        <input type="password" id="confirmPassword">
+        <i class="fa-solid fa-eye eye" onclick="togglePassword('confirmPassword', this)"></i>
+    </div>
+
+    <div class="error-msg" id="errorMsg">
+        Password mismatch
+    </div>
+
+    <button class="generate-btn" id="generateBtn" onclick="generatePassword()">
+        Generate Password
+    </button>
+
+    <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+        Submit
+    </button>
+
+    <div class="success" id="successMsg">
+        Username and Password created successfully
+    </div>
+</div>
+
+<script>
+    function generatePassword() {
+        const username = document.getElementById("username").value.trim();
+        if (username === "") {
+            alert("Please enter username first!");
+            return;
+        }
+
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$";
+        let password = "";
+
+        for (let i = 0; i < 8; i++) {
+            password += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+
+        const passInput = document.getElementById("password");
+        passInput.disabled = false;
+        passInput.value = password;
+
+        document.getElementById("editMsg").style.display = "block";
+        document.getElementById("confirmLabel").style.display = "block";
+        document.getElementById("confirmBox").style.display = "block";
+
+        document.getElementById("generateBtn").style.display = "none";
+        document.getElementById("submitBtn").style.display = "block";
+    }
+
+    function togglePassword(id, icon) {
+        const input = document.getElementById(id);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.replace("fa-eye-slash", "fa-eye");
+        }
+    }
+
+    function submitForm() {
+        const password = document.getElementById("password").value;
+        const confirm = document.getElementById("confirmPassword").value;
+
+        const errorMsg = document.getElementById("errorMsg");
+        const successMsg = document.getElementById("successMsg");
+
+        errorMsg.style.display = "none";
+        successMsg.style.display = "none";
+
+        if (password !== confirm) {
+            errorMsg.style.display = "block";
+            return;
+        }
+
+        successMsg.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
